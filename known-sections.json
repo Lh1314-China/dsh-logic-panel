@@ -1,0 +1,70 @@
+{
+  "generatedAt": "2026-12-12T08:08:34.895Z",
+  "scannedFiles": 702,
+  "sectionCount": 5,
+  "gatePath": "~/.dsh/profiles/<profile>/logic-panel/gate.json",
+  "sections": [
+    {
+      "name": "cortex-agency-inner",
+      "kind": "section",
+      "package": "dsh-cortex-agency",
+      "file": "dsh-cortex-agency\\index.js"
+    },
+    {
+      "name": "cortex-self",
+      "kind": "section",
+      "package": "dsh-cortex",
+      "file": "dsh-cortex\\index.js"
+    },
+    {
+      "name": "powang-left-brain",
+      "kind": "section",
+      "package": "dsh-powang",
+      "file": "dsh-powang\\index.js"
+    },
+    {
+      "name": "soma/body",
+      "kind": "section",
+      "package": "dsh-soma",
+      "file": "dsh-soma\\index.js"
+    },
+    {
+      "name": "whale-gaze",
+      "kind": "context",
+      "package": "dsh-whale-gaze",
+      "file": "dsh-whale-gaze\\index.js"
+    }
+  ],
+  "packages": [
+    {
+      "package": "dsh-cortex",
+      "sections": [
+        "cortex-self"
+      ]
+    },
+    {
+      "package": "dsh-cortex-agency",
+      "sections": [
+        "cortex-agency-inner"
+      ]
+    },
+    {
+      "package": "dsh-powang",
+      "sections": [
+        "powang-left-brain"
+      ]
+    },
+    {
+      "package": "dsh-soma",
+      "sections": [
+        "soma/body"
+      ]
+    },
+    {
+      "package": "dsh-whale-gaze",
+      "sections": [
+        "whale-gaze"
+      ]
+    }
+  ]
+}
