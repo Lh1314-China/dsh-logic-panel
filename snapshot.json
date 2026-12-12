@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-12T09:16:42.694Z",
+  "generatedAt": "2026-12-12T10:46:16.693Z",
   "totalChars": 16751,
-  "blocks": 52,
+  "blocks": 51,
   "byCategory": {
     "identity": 1,
-    "tools": 25,
+    "tools": 24,
     "memory": 14,
     "team": 4,
     "mcp": 2,
@@ -102,7 +102,7 @@
     },
     {
       "no": "12",
-      "chars": 172,
+      "chars": 169,
       "category": "memory",
       "label": "记忆注入（cortex）",
       "preview": "[已脱敏] 记忆注入（cortex） · 5 行",
@@ -142,15 +142,15 @@
     },
     {
       "no": "17",
-      "chars": 305,
+      "chars": 439,
       "category": "memory",
       "label": "记忆注入（cortex）",
-      "preview": "[已脱敏] 记忆注入（cortex） · 4 行",
-      "head": "[已脱敏] 记忆注入（cortex） · 4 行"
+      "preview": "[已脱敏] 记忆注入（cortex） · 5 行",
+      "head": "[已脱敏] 记忆注入（cortex） · 5 行"
     },
     {
       "no": "18",
-      "chars": 414,
+      "chars": 273,
       "category": "memory",
       "label": "记忆注入（cortex）",
       "preview": "[已脱敏] 记忆注入（cortex） · 4 行",
@@ -158,22 +158,14 @@
     },
     {
       "no": "19",
-      "chars": 98,
-      "category": "tools",
-      "label": "工具规则",
-      "preview": "[已脱敏] 工具规则 · 2 行",
-      "head": "[已脱敏] 工具规则 · 2 行"
+      "chars": 122,
+      "category": "memory",
+      "label": "记忆注入（cortex）",
+      "preview": "[已脱敏] 记忆注入（cortex） · 2 行",
+      "head": "[已脱敏] 记忆注入（cortex） · 2 行"
     },
     {
       "no": "20",
-      "chars": 12,
-      "category": "memory",
-      "label": "记忆注入（cortex）",
-      "preview": "[已脱敏] 记忆注入（cortex） · 1 行",
-      "head": "[已脱敏] 记忆注入（cortex） · 1 行"
-    },
-    {
-      "no": "21",
       "chars": 45,
       "category": "memory",
       "label": "记忆注入（cortex）",
@@ -181,7 +173,7 @@
       "head": "[已脱敏] 记忆注入（cortex） · 1 行"
     },
     {
-      "no": "22",
+      "no": "21",
       "chars": 245,
       "category": "memory",
       "label": "记忆注入（cortex）",
@@ -189,7 +181,7 @@
       "head": "[已脱敏] 记忆注入（cortex） · 6 行"
     },
     {
-      "no": "23",
+      "no": "22",
       "chars": 41,
       "category": "team",
       "label": "团队/委派",
@@ -197,7 +189,7 @@
       "head": "[已脱敏] 团队/委派 · 1 行"
     },
     {
-      "no": "24",
+      "no": "23",
       "chars": 310,
       "category": "team",
       "label": "团队/委派",
@@ -205,7 +197,7 @@
       "head": "[已脱敏] 团队/委派 · 1 行"
     },
     {
-      "no": "25",
+      "no": "24",
       "chars": 447,
       "category": "team",
       "label": "团队/委派",
@@ -213,7 +205,7 @@
       "head": "[已脱敏] 团队/委派 · 1 行"
     },
     {
-      "no": "26",
+      "no": "25",
       "chars": 143,
       "category": "tools",
       "label": "工具规则",
@@ -221,7 +213,7 @@
       "head": "[已脱敏] 工具规则 · 1 行"
     },
     {
-      "no": "27",
+      "no": "26",
       "chars": 407,
       "category": "tools",
       "label": "工具规则",
@@ -229,7 +221,7 @@
       "head": "[已脱敏] 工具规则 · 1 行"
     },
     {
-      "no": "28",
+      "no": "27",
       "chars": 259,
       "category": "tools",
       "label": "工具规则",
@@ -237,7 +229,7 @@
       "head": "[已脱敏] 工具规则 · 1 行"
     },
     {
-      "no": "29",
+      "no": "28",
       "chars": 160,
       "category": "tools",
       "label": "工具规则",
@@ -245,7 +237,7 @@
       "head": "[已脱敏] 工具规则 · 1 行"
     },
     {
-      "no": "30",
+      "no": "29",
       "chars": 92,
       "category": "tools",
       "label": "工具规则",
@@ -253,7 +245,7 @@
       "head": "[已脱敏] 工具规则 · 1 行"
     },
     {
-      "no": "31",
+      "no": "30",
       "chars": 83,
       "category": "tools",
       "label": "工具规则",
@@ -261,7 +253,7 @@
       "head": "[已脱敏] 工具规则 · 1 行"
     },
     {
-      "no": "32",
+      "no": "31",
       "chars": 71,
       "category": "tools",
       "label": "工具规则",
@@ -269,7 +261,7 @@
       "head": "[已脱敏] 工具规则 · 1 行"
     },
     {
-      "no": "33",
+      "no": "32",
       "chars": 129,
       "category": "tools",
       "label": "工具规则",
@@ -277,7 +269,7 @@
       "head": "[已脱敏] 工具规则 · 1 行"
     },
     {
-      "no": "34",
+      "no": "33",
       "chars": 382,
       "category": "tools",
       "label": "工具规则",
@@ -285,7 +277,7 @@
       "head": "[已脱敏] 工具规则 · 1 行"
     },
     {
-      "no": "35",
+      "no": "34",
       "chars": 215,
       "category": "tools",
       "label": "工具规则",
@@ -293,7 +285,7 @@
       "head": "[已脱敏] 工具规则 · 1 行"
     },
     {
-      "no": "36",
+      "no": "35",
       "chars": 150,
       "category": "tools",
       "label": "工具规则",
@@ -301,7 +293,7 @@
       "head": "[已脱敏] 工具规则 · 1 行"
     },
     {
-      "no": "37",
+      "no": "36",
       "chars": 528,
       "category": "tools",
       "label": "工具规则",
@@ -309,7 +301,7 @@
       "head": "[已脱敏] 工具规则 · 1 行"
     },
     {
-      "no": "38",
+      "no": "37",
       "chars": 149,
       "category": "tools",
       "label": "工具规则",
@@ -317,7 +309,7 @@
       "head": "[已脱敏] 工具规则 · 1 行"
     },
     {
-      "no": "39",
+      "no": "38",
       "chars": 325,
       "category": "tools",
       "label": "工具规则",
@@ -325,7 +317,7 @@
       "head": "[已脱敏] 工具规则 · 1 行"
     },
     {
-      "no": "40",
+      "no": "39",
       "chars": 383,
       "category": "team",
       "label": "团队/委派",
@@ -333,7 +325,7 @@
       "head": "[已脱敏] 团队/委派 · 1 行"
     },
     {
-      "no": "41",
+      "no": "40",
       "chars": 224,
       "category": "tools",
       "label": "工具规则",
@@ -341,7 +333,7 @@
       "head": "[已脱敏] 工具规则 · 1 行"
     },
     {
-      "no": "42",
+      "no": "41",
       "chars": 23,
       "category": "mcp",
       "label": "MCP",
@@ -349,7 +341,7 @@
       "head": "[已脱敏] MCP · 1 行"
     },
     {
-      "no": "43",
+      "no": "42",
       "chars": 140,
       "category": "tools",
       "label": "工具规则",
@@ -357,7 +349,7 @@
       "head": "[已脱敏] 工具规则 · 1 行"
     },
     {
-      "no": "44",
+      "no": "43",
       "chars": 21,
       "category": "mcp",
       "label": "MCP",
@@ -365,7 +357,7 @@
       "head": "[已脱敏] MCP · 1 行"
     },
     {
-      "no": "45",
+      "no": "44",
       "chars": 3149,
       "category": "app",
       "label": "桌面/办公/学习",
@@ -373,7 +365,7 @@
       "head": "[已脱敏] 桌面/办公/学习 · 1 行"
     },
     {
-      "no": "46",
+      "no": "45",
       "chars": 622,
       "category": "tools",
       "label": "工具规则",
@@ -381,7 +373,7 @@
       "head": "[已脱敏] 工具规则 · 1 行"
     },
     {
-      "no": "47",
+      "no": "46",
       "chars": 193,
       "category": "app",
       "label": "桌面/办公/学习",
@@ -389,7 +381,7 @@
       "head": "[已脱敏] 桌面/办公/学习 · 1 行"
     },
     {
-      "no": "48",
+      "no": "47",
       "chars": 597,
       "category": "app",
       "label": "桌面/办公/学习",
@@ -397,7 +389,7 @@
       "head": "[已脱敏] 桌面/办公/学习 · 1 行"
     },
     {
-      "no": "49",
+      "no": "48",
       "chars": 471,
       "category": "app",
       "label": "桌面/办公/学习",
@@ -405,7 +397,7 @@
       "head": "[已脱敏] 桌面/办公/学习 · 1 行"
     },
     {
-      "no": "50",
+      "no": "49",
       "chars": 1305,
       "category": "tools",
       "label": "工具规则",
@@ -413,7 +405,7 @@
       "head": "[已脱敏] 工具规则 · 1 行"
     },
     {
-      "no": "51",
+      "no": "50",
       "chars": 325,
       "category": "runtime",
       "label": "运行时上下文",
@@ -421,7 +413,7 @@
       "head": "[已脱敏] 运行时上下文 · 1 行"
     },
     {
-      "no": "52",
+      "no": "51",
       "chars": 1060,
       "category": "runtime",
       "label": "运行时上下文",
