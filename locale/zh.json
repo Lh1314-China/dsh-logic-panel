@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "底层逻辑面板",
+    "description": "查看 DSH 默认给你的提示段落、压缩契约与权限旋钮；可编辑草稿、生成补丁并回滚。只读 SDK，不改 profile。",
+    "detail": "docs/DETAIL.md"
+  }
+}
