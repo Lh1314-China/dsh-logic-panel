@@ -1,6 +1,6 @@
 {
   "name": "dsh-logic-panel",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "description": "Inspect and gate every prompt section DSH injects: structure list, per-section on/off via scoped shadow, local draft edits with per-block rollback. A gate, not a takeover.",
   "type": "module",
   "license": "MIT",
