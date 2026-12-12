@@ -14,7 +14,7 @@
  * @module @local/dsh-logic-panel
  */
 
-import { existsSync, readFileSync, mkdirSync, writeFileSync } from 'node:fs'
+import { existsSync, readFileSync, mkdirSync, writeFileSync, appendFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 
 export const name = 'logic-panel'
@@ -251,6 +251,23 @@ export function registerShadow(agentCtx, plan) {
 }
 
 /**
+ * Append one observable line per agent so the gate can be checked without a
+ * log viewer: a mounted gate that leaves no record is indistinguishable from a
+ * gate that never ran.
+ * @param {string} file
+ * @param {Record<string, unknown>} record
+ */
+export function recordMount(file, record) {
+  try {
+    mkdirSync(dirname(file), { recursive: true })
+    appendFileSync(file, JSON.stringify({ at: new Date().toISOString(), ...record }) + '\n', 'utf8')
+    return true
+  } catch (error) {
+    return false
+  }
+}
+
+/**
  * Plugin entry: read the gate file once, then apply it to every new agent.
  * @param {import('@deepseek-ai/cordis').Context} ctx
  * @param {{ gateFile?: string } | undefined} config
@@ -281,6 +298,13 @@ export function apply(ctx, config) {
     agent.ctx.effect(() => {
       const result = registerShadow(agent.ctx, plan)
       disposers = disposers.concat(result.disposers)
+      // 留痕：没记录就等于没跑过，事后只能靠猜。
+      recordMount(join(dataDir(), 'mount-log.jsonl'), {
+        gateFile: file,
+        plan: plan.map((item) => item.name + '=' + item.reason),
+        applied: result.applied,
+        blocked: result.blocked,
+      })
       if (result.applied.length) logger?.info?.('logic-panel: shadowed ' + result.applied.join(','))
       if (result.blocked.length) {
         logger?.warn?.('logic-panel: shadow blocked', result.blocked.map((b) => `${b.name}: ${b.error}`).join(' | '))
