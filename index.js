@@ -19,20 +19,26 @@ import { dirname, join } from 'node:path'
 
 export const name = 'logic-panel'
 
-/** The prompt registry and the command registry are both optional-but-harmless. */
-export const inject = ['systemPrompt']
+/** The prompt registry and the agent registry are both needed to reach agent scope. */
+export const inject = ['systemPrompt', 'agents']
 
 /** Placement used for every shadow we register; the original keeps its own. */
 const SHADOW_ORDER = 0
 
 /**
  * Resolve the profile data directory without assuming a shell is present.
+ *
+ * `DSH_PROFILE_DIR` is the direct hit; when a plugin runs in a context that has
+ * only `DSH_HOME` + `DSH_PROFILE`, rebuild the same path instead of guessing.
  * @param {Record<string, string | undefined>} env
  * @returns {string}
  */
 export function dataDir(env = process.env) {
-  const base = env.DSH_PROFILE_DIR || env.DSH_HOME || '.'
-  return join(base, 'logic-panel')
+  if (env.DSH_PROFILE_DIR) return join(env.DSH_PROFILE_DIR, 'logic-panel')
+  const home = env.DSH_HOME || '.'
+  const profile = env.DSH_PROFILE
+  if (profile) return join(home, 'profiles', profile, 'logic-panel')
+  return join(home, 'logic-panel')
 }
 
 /**
@@ -216,13 +222,30 @@ export function registerShadow(agentCtx, plan) {
     return { applied, blocked: plan.map((item) => ({ name: item.name, error: 'systemPrompt unavailable on this scope' })), disposers }
   }
   for (const item of plan) {
-    try {
-      const dispose = registry.section({ name: item.name, order: SHADOW_ORDER, text: item.text })
-      if (typeof dispose === 'function') disposers.push(dispose)
-      applied.push(item.name)
-    } catch (error) {
-      blocked.push({ name: item.name, error: String((error && error.message) || error) })
+    // Try section first, then context: a name scanned as a context entry can only
+    // be shadowed through the context registry. `interpolate: false` keeps user
+    // text containing `{{…}}` literal instead of failing the render.
+    const attempts = [
+      () => registry.section({ name: item.name, order: SHADOW_ORDER, text: item.text, interpolate: false }),
+      () => {
+        if (typeof registry.context !== 'function') throw new Error('registry.context unavailable')
+        return registry.context({ name: item.name, order: SHADOW_ORDER, text: item.text, interpolate: false })
+      },
+    ]
+    const errors = []
+    let done = false
+    for (const attempt of attempts) {
+      try {
+        const dispose = attempt()
+        if (typeof dispose === 'function') disposers.push(dispose)
+        applied.push(item.name)
+        done = true
+        break
+      } catch (error) {
+        errors.push(String((error && error.message) || error))
+      }
     }
+    if (!done) blocked.push({ name: item.name, error: errors.join(' | ') })
   }
   return { applied, blocked, disposers }
 }
@@ -235,16 +258,17 @@ export function registerShadow(agentCtx, plan) {
 export function apply(ctx, config) {
   const file = gatePath(config)
   const logger = ctx && typeof ctx.logger === 'object' ? ctx.logger : null
+  const seen = new WeakSet()
 
-  const onAgentCreated = (agent) => {
-    if (!agent || !agent.ctx) return
+  const registerOn = (agent) => {
+    if (!agent || !agent.ctx || seen.has(agent)) return
+    seen.add(agent)
     const gate = readGate(file)
     if (gate.error) logger?.warn?.(`logic-panel: gate file unreadable (${gate.error}); no gates applied`)
     const plan = buildShadowPlan(gate)
+    logger?.info?.('logic-panel: gate ' + (plan.length ? plan.map((p) => p.name + '=' + p.reason).join(',') : 'empty'))
     if (plan.length === 0) return
 
-    // Own both sides: the agent's effect disposes the registrations, and this
-    // plugin's effect disposes them too if it unloads first.
     let disposers = []
     const ownDispose = () => {
       const pending = disposers.splice(0)
@@ -257,6 +281,7 @@ export function apply(ctx, config) {
     agent.ctx.effect(() => {
       const result = registerShadow(agent.ctx, plan)
       disposers = disposers.concat(result.disposers)
+      if (result.applied.length) logger?.info?.('logic-panel: shadowed ' + result.applied.join(','))
       if (result.blocked.length) {
         logger?.warn?.('logic-panel: shadow blocked', result.blocked.map((b) => `${b.name}: ${b.error}`).join(' | '))
       }
@@ -264,5 +289,16 @@ export function apply(ctx, config) {
     })
   }
 
-  if (ctx && typeof ctx.on === 'function') ctx.on('agent/created', onAgentCreated)
+  // `agent/created` carries a SessionStartSource, NOT the agent. Read the
+  // registry instead and gate every agent not handled yet.
+  const scan = () => {
+    const registry = ctx && ctx.agents
+    if (!registry || typeof registry.list !== 'function') return
+    for (const agent of registry.list()) registerOn(agent)
+  }
+
+  if (ctx && typeof ctx.on === 'function') {
+    ctx.on('agent/created', scan)
+    scan()
+  }
 }
