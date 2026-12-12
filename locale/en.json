@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Shipped logic panel",
+    "description": "Inspect the prompt sections, compaction contract and permission knobs DSH ships; edit a draft, copy a patch, roll back. Read-only over the SDK.",
+    "detail": "docs/DETAIL.md"
+  }
+}
